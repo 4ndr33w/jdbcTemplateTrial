@@ -1,11 +1,11 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.0.1'
+	id 'org.springframework.boot' version '3.5.9'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
-group = 'trials.itl'
-version = '0.0.1-SNAPSHOT'
+group = 'trials.itk'
+version = '0.0.1'
 description = 'Demo project for Spring Boot'
 
 java {
@@ -18,8 +18,36 @@ repositories {
 	mavenCentral()
 }
 
+ext {
+	set('mapstructVersion', '1.6.3')
+	set('lombokVersion', '1.18.38')
+	set('liquibaseVersion', '5.0.0')
+	set('openapiStarterVersion', '2.8.14')
+	set('micrometerVersion', '1.16.0')
+	set('postgreSqlVersion', '42.7.8')
+}
+
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
+
+	runtimeOnly "org.postgresql:postgresql:${postgreSqlVersion}"
+	implementation "org.liquibase:liquibase-core:${liquibaseVersion}"
+
+	implementation "io.micrometer:micrometer-core:${micrometerVersion}"
+	implementation "io.micrometer:micrometer-registry-prometheus:${micrometerVersion}"
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+	implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${openapiStarterVersion}"
+
+	implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+	implementation "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+	annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+
+	implementation "org.projectlombok:lombok:${lombokVersion}"
+	annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+	compileOnly "org.projectlombok:lombok:${lombokVersion}"
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
